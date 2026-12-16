@@ -1,6 +1,5 @@
-fastapi
-uvicorn
-python-multipart
+# Solo para exportar_tflite.py (convertir el .keras a .tflite). La API y el cliente usan
+# requirements-api.txt y requirements-cliente.txt.
+tensorflow-cpu==2.19.0
 pillow
 numpy
-tensorflow-cpu==2.19.0

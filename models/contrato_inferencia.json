@@ -1,0 +1,51 @@
+{
+  "entrada": {
+    "tipo": "imagen",
+    "formatos": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".bmp",
+      ".webp"
+    ],
+    "minimo_px": 32,
+    "modo": "cualquiera (se convierte a RGB)"
+  },
+  "procesamiento": {
+    "modo_color": "RGB",
+    "redimension": "Image.resize",
+    "tamano": [
+      224,
+      224
+    ],
+    "normalizacion": "x / 127.5 - 1  →  [-1, 1] (MobileNetV2.preprocess_input)"
+  },
+  "filtro": {
+    "modelo": "MobileNetV2 ImageNet",
+    "clases_animal": "151-268 (perros) y 281-285 (gatos)",
+    "umbral": 0.3,
+    "si_no_pasa": {
+      "valido": false,
+      "error": "str",
+      "parece": "str",
+      "p_animal": "float"
+    }
+  },
+  "modelo": {
+    "formato": ".tflite (LiteRT)",
+    "salidas": 1,
+    "activacion_final": "sigmoid = P(dog)",
+    "clase": "dog si p > 0.5, si no cat"
+  },
+  "salida": {
+    "valido": "bool",
+    "clase": "cat | dog",
+    "confianza": "float 0.5-1",
+    "probabilidades": {
+      "cat": "float",
+      "dog": "float"
+    },
+    "version": "str",
+    "tiempo_ms": "float"
+  }
+}
