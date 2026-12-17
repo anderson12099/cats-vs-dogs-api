@@ -19,6 +19,8 @@ cats-vs-dogs-api/
 ├── requirements.txt            librerías solo para exportar_tflite.py (TensorFlow)
 ├── render.yaml                 los dos servicios descritos como código (Blueprint de Render)
 ├── .streamlit/config.toml      tema de la app
+├── notebooks/
+│   └── entrenamiento_gatos_vs_perros.ipynb   notebook de Colab con el entrenamiento del modelo
 └── models/
     ├── registro.json           versiones disponibles y cuál es la recomendada
     ├── contrato_inferencia.json
@@ -55,6 +57,25 @@ uvicorn api:app --reload                       # http://127.0.0.1:8000/docs
 pip install -r requirements-cliente.txt        # en otra terminal
 streamlit run app_cliente.py
 ```
+
+## Cómo se entrenó el modelo
+
+El entrenamiento está en [`notebooks/entrenamiento_gatos_vs_perros.ipynb`](notebooks/entrenamiento_gatos_vs_perros.ipynb)
+([abrir en Colab](https://colab.research.google.com/github/c-laverde/cats-vs-dogs-api/blob/main/notebooks/entrenamiento_gatos_vs_perros.ipynb)).
+Se ejecutó en Colab con una GPU T4.
+
+| | |
+|---|---|
+| **Dataset** | `cats_vs_dogs` de [TensorFlow Datasets](https://www.tensorflow.org/datasets/catalog/cats_vs_dogs) (v4.0.1): 23.262 imágenes de gatos y perros, tras omitir 1.738 corruptas |
+| **Partición** | 80 % entrenamiento · 10 % validación · 10 % prueba (2.326 imágenes: 1.160 gatos y 1.166 perros) |
+| **Preparación** | Redimensionar a 224×224 y `mobilenet_v2.preprocess_input` (píxeles a [-1, 1]) |
+| **Arquitectura** | MobileNetV2 preentrenada en ImageNet y **congelada** → `GlobalAveragePooling2D` → `Dropout(0,3)` → `Dense(1, sigmoide)`. Solo se entrenan 1.281 parámetros |
+| **Aumento de datos** | Volteo horizontal y rotación aleatoria de ±10 % |
+| **Entrenamiento** | Adam (lr 0,001), `binary_crossentropy`, lote de 32, hasta 8 épocas, precisión mixta `float16` |
+| **Callbacks** | `ModelCheckpoint` (guarda la mejor época por exactitud de validación → `mejor_modelo.keras`), `EarlyStopping` (paciencia 3) y TensorBoard |
+| **Resultado en prueba** | Exactitud 99,2 % · precisión, recall y F1 de 0,99 en ambas clases |
+
+El filtro «¿parece un gato o un perro?» no se entrena: usa MobileNetV2 con los pesos de ImageNet tal cual.
 
 ## Generar o actualizar los modelos
 
