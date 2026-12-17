@@ -2,5 +2,3 @@
 # No incluye TensorFlow ni el modelo: la app solo habla con la API por HTTP.
 streamlit
 requests
-pandas
-altair
