@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "fecha": "2026-12-16T18:49:56",
+  "descripcion": "MobileNetV2 + transfer learning (gatos vs perros)",
+  "clases": [
+    "cat",
+    "dog"
+  ],
+  "salida": "una sola neurona sigmoide = P(dog)",
+  "entrada": [
+    224,
+    224,
+    3
+  ],
+  "md5_modelo": "4c677fcfd2d353986c92fd9c98101a21",
+  "tensorflow": "2.19.0"
+}

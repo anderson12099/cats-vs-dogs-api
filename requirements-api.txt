@@ -1,0 +1,8 @@
+# Librerías del servicio de inferencia (api.py)
+# No incluye TensorFlow: los modelos .tflite se ejecutan con LiteRT (ai-edge-litert), que es mucho más liviano.
+fastapi
+uvicorn
+python-multipart
+pillow
+numpy
+ai-edge-litert

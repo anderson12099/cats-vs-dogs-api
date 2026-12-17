@@ -1,0 +1,29 @@
+# render.yaml · "infraestructura como código"
+# Describe los dos servicios en Render. En el dashboard: New → Blueprint → elige este repositorio.
+services:
+  # 1 · Servicio de inferencia: FastAPI + modelos .tflite
+  - type: web
+    name: cats-vs-dogs-api
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements-api.txt
+    startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /salud
+    autoDeploy: true
+    envVars:
+      - key: VERSION_MODELO     # la versión que se usa si la petición no pide otra
+        value: v1
+
+  # 2 · App cliente: Streamlit sin modelo, que le habla a la API por HTTP
+  - type: web
+    name: cats-vs-dogs-web
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements-cliente.txt
+    startCommand: streamlit run app_cliente.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    autoDeploy: true
+    envVars:
+      - key: API_URL            # Render te la pide al crear el Blueprint: pega la URL de cats-vs-dogs-api
+        sync: false

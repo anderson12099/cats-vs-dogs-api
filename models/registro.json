@@ -1,0 +1,15 @@
+{
+  "recomendada": "v1",
+  "versiones": [
+    {
+      "version": "v1",
+      "descripcion": "MobileNetV2 + transfer learning (gatos vs perros)",
+      "fecha": "2026-12-16T18:50:09"
+    }
+  ],
+  "proyecto": "cats-vs-dogs-api",
+  "clases": [
+    "cat",
+    "dog"
+  ]
+}
